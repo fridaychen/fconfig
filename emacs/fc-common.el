@@ -106,7 +106,7 @@
                            misterioso
                            modus-vivendi-tinted
                            (vs-dark . vs-dark-theme)
-                           (zenburn . zenburn-theme))
+                           (zenburn-high-contrast . zenburn-theme))
                           (light
                            leuven
                            (gruvbox-light-soft . gruvbox-theme)
@@ -114,6 +114,9 @@
                           (deep-dark
                            modus-vivendi-deuteranopia
                            (sanityinc-tomorrow-night . color-theme-sanityinc-tomorrow)))
+
+      *fc-original-themes* '(kanagawa-wave
+                             zenburn-high-contrast)
 
       ;; fringe width 2.5mm for laptop, otherwise 3mm
       *fc-fringe-width* (if *is-gui*
@@ -181,6 +184,12 @@
     ('zenburn
      (fc-set-face 'default nil
                   :background "#263238")
+     (fc-set-face 'vertico-current nil
+                  :background "#4b1818"))
+
+    ('zenburn-high-contrast
+     (fc-set-face 'default nil
+                  :foreground "#ECECEC")
      (fc-set-face 'vertico-current nil
                   :background "#4b1818"))))
 

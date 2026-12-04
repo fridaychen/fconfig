@@ -59,6 +59,19 @@ THEMES: list of themes."
                 (eq theme *fc-current-theme*)))
    finally do (fc-load-theme theme)))
 
+(defun fc--color-lumen (color)
+  (let* ((rgb (color-name-to-rgb color))
+         (sr (nth 0 rgb))
+         (sg (nth 1 rgb))
+         (sb (nth 2 rgb))
+         (r (expt sr 2.2))
+         (g (expt sg 2.2))
+         (b (expt sb 2.2)))
+    (+ (* r 0.2126) (* g 0.7152) (* b 0.0722))))
+
+(defun fc--color-is-darker (color1 color2)
+  (> (fc--color-lumen color2) (fc--color-lumen color1)))
+
 (defun fc-dark-face-p (face)
   (color-dark-p
    (color-name-to-rgb

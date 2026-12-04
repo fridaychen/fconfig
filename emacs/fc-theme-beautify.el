@@ -184,28 +184,39 @@ THRESHOLD: contrast threshold."
                :height (* *fc-font-height* 2)
                :foreground "red"))
 
-(defvar *fc-beautify-theme-hook* (list #'fc--beautify-face-type
-                                       #'fc--beautify-face-func-name
-                                       #'fc--beautify-face-mode-line
-                                       #'fc--beautify-theme-whitespace-trailing
-                                       #'fc--beautify-face-default
-                                       #'fc--beautify-face-aw-leading
-                                       #'fc--beautify-soothe-theme
-                                       #'fc--beautify-enhance-contrast
-                                       #'fc--beautify-hl-line
-                                       #'fc--beautify-line-number
-                                       ))
+(defvar *fc-beautify-theme-hook*
+  (list #'fc--beautify-face-type
+        #'fc--beautify-face-func-name
+        #'fc--beautify-face-mode-line
+        #'fc--beautify-theme-whitespace-trailing
+        #'fc--beautify-face-default
+        #'fc--beautify-face-aw-leading
+        #'fc--beautify-soothe-theme
+        #'fc--beautify-enhance-contrast
+        #'fc--beautify-hl-line
+        #'fc--beautify-line-number
+        ))
+
+(defvar *fc-beautify-mini-theme-hook*
+  (list #'fc--beautify-face-mode-line
+        #'fc--beautify-soothe-theme
+        ))
+
+(defun fc--beautify-get-hook ()
+  (cond
+   ((member *fc-current-theme* *fc-original-themes*)
+    '*fc-beautify-mini-theme-hook*)
+
+   (t
+    '*fc-beautify-theme-hook*)))
 
 (defun fc-beautify-theme-after-theme-change ()
   "Beautify theme."
   (fc-set-face 'vertico-current nil
                :bold t
                :background (fc-get-face 'vertico-current :background))
-
   (fc-funcall #'fc--beautify-user-func)
-
-  (unless (member *fc-current-theme* *fc-original-themes*)
-    (run-hooks '*fc-beautify-theme-hook*)))
+  (run-hooks (fc--beautify-get-hook)))
 
 (provide 'fc-theme-beautify)
 

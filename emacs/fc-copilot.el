@@ -11,7 +11,7 @@
 
              (let ((result-buf (get-buffer-create "*fc-copilot*")))
                (fc-async-exec-command-to-buffer
-                (current-buffer)
+                result-buf
                 #'(lambda (process event)
                     (fc-pop-buf result-buf :mode 'markdown-mode :escape t))
                 "copilot"

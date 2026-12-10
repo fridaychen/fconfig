@@ -38,6 +38,7 @@ REST: include :package :local :enable :bind :before :after :autoload :run"
         (run (make-symbol "run"))
         (idle (make-symbol "idle"))
         (bind (make-symbol "bind"))
+        (hook (make-symbol "hook"))
         (before (make-symbol "before"))
         (after (make-symbol "after")))
     `(let* ((,n (if (stringp ,name) (intern ,name) ,name))
@@ -50,6 +51,7 @@ REST: include :package :local :enable :bind :before :after :autoload :run"
             (,run (plist-get ,l :run))
             (,idle (plist-get ,l :idle))
             (,bind (plist-get ,l :bind))
+            (,hook (plist-get ,l :hook))
             (,before (plist-get ,l :before))
             (,after (plist-get ,l :after)))
        (when (or (null ,enable)
@@ -97,6 +99,10 @@ REST: include :package :local :enable :bind :before :after :autoload :run"
          (with-eval-after-load ,name
            (when ,after
              (eval ,after t))
+
+           (when ,hook
+             (fc-each (eval ,hook t)
+               (add-hook (car it) (cdr it))))
 
            (when ,bind
              (fc-each (eval ,bind t)

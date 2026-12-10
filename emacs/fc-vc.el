@@ -26,12 +26,11 @@
 (fc-install 'git-timemachine 'git-lens)
 
 (fc-load 'git-messenger
+  :hook '((git-messenger:after-popup-hook . fc-git-messenger-cb))
   :after (progn
            (defun fc-git-messenger-cb (arg)
              (fc-with-existing-buffer "*git-messenger*"
-               (diff-mode)))
-
-           (add-hook 'git-messenger:after-popup-hook #'fc-git-messenger-cb)))
+               (diff-mode)))))
 
 (add-to-list 'auto-mode-alist '("\\*git-messenger\\*" . diff-mode))
 

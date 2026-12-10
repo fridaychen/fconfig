@@ -27,13 +27,12 @@
   (fc-modal-head-key "Golang" '*fc-golang-map*))
 
 (fc-load 'go-ts-mode
+  :hook '((go-ts-mode-hook . fc--go-setup))
   :after (progn
            (fc-add-mode-name 'go-ts-mode "🎱")
 
            (cl-defun fc--go-setup ()
              (fc--lsp-enable))
-
-           (add-hook 'go-ts-mode-hook #'fc--go-setup)
 
            (fc-add-fmt 'go-ts-mode nil #'gofmt)))
 

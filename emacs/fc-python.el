@@ -7,6 +7,7 @@
 (require 'cl-lib)
 
 (fc-load 'python
+  :hook '((python-ts-mode-hook . highlight-indent-guides-mode))
   :after (progn
            (fc-add-mode-name 'python-ts-mode "🐍")
 
@@ -14,9 +15,7 @@
 
            (fc-add-fmt 'python-ts-mode
                        '("fc-fmt-python.sh")
-                       nil)
-
-           (add-hook 'python-ts-mode-hook #'highlight-indent-guides-mode)))
+                       nil)))
 
 (defconst *fc-python-map*
   (fc-make-keymap

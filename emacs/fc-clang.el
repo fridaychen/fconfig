@@ -113,7 +113,9 @@ END: end of region."
 
 (fc-load 'cc-mode
   :local t
-
+  :hook '((c-mode-common-hook . elide-head)
+          (c-mode-hook . fc--c-setup)
+          (c++-mode-hook . fc--c-setup))
   :after (progn
            (setf c-default-style '((java-mode . "java")
                                    (awk-mode . "awk")
@@ -124,7 +126,6 @@ END: end of region."
              (fc-bind-keys `(("TAB" ,(fc-manual (fc-tab-key #'c-indent-line-or-region)))) it))
 
            (require 'elide-head)
-           (add-hook 'c-mode-common-hook 'elide-head)
 
            (defun fc--c-setup ()
              (c-toggle-electric-state 0)
@@ -241,13 +242,12 @@ END: end of region."
 
            (fc-add-fmt 'c-mode #'fc-generate-clang-cmd nil)
            (fc-add-fmt 'c++-mode #'fc-generate-clang-cmd nil)
-           (fc-add-fmt 'protobuf-mode #'fc-generate-clang-cmd nil)
-
-           (add-hook 'c-mode-hook #'fc--c-setup)
-           (add-hook 'c++-mode-hook #'fc--c-setup)))
+           (fc-add-fmt 'protobuf-mode #'fc-generate-clang-cmd nil)))
 
 (fc-load 'c-ts-mode
   :local t
+  :hook '((c++-ts-mode-hook . fc--c-ts-setup)
+          (c-ts-mode-hook . fc--c-ts-setup))
   :after (progn
            (defun fc--c-ts-setup ()
              (setq c-ts-mode-indent-offset 4
@@ -259,9 +259,6 @@ END: end of region."
                              '(c-ts-mode "*.c" "*.h"))
                 (add-to-list 'semantic-symref-filepattern-alist
                              '(c++-ts-mode "*.cpp" "*.cc" "*.cxx" "*.hpp" "*.h"))))
-
-           (add-hook 'c++-ts-mode-hook #'fc--c-ts-setup)
-           (add-hook 'c-ts-mode-hook #'fc--c-ts-setup)
 
            (fc-add-fmt 'c++-ts-mode #'fc-generate-clang-cmd nil)
            (fc-add-fmt 'c-ts-mode #'fc-generate-clang-cmd nil)))

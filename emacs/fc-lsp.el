@@ -14,6 +14,7 @@
 (fc-load 'lsp-bridge
   :local t
   :enable *fc-lsp-enable*
+  :hook '((*fc-ergo-restore-hook* . fc--lsp-hide))
   :after (progn
            (message "Enabled lsp-bridge")
 
@@ -35,8 +36,6 @@
              (lsp-bridge-hide-signature-tooltip)
              (lsp-bridge-hide-doc-tooltip))
 
-           (add-hook '*fc-ergo-restore-hook* #'fc--lsp-hide)
-
            (defun fc--lsp-enable ()
              (setq company-backends
                    (remove #'company-ispell company-backends))
@@ -45,6 +44,7 @@
 (fc-load 'eglot
   :local t
   :enable *fc-lsp-enable*
+  :hook '((eglot-managed-mode-hook . fc--setup-eglot))
   :after (progn
            (message "Enabled eglot")
 
@@ -87,8 +87,6 @@
                (fc-delay
                  (with-current-buffer buf
                    (flymake-mode 1)))))
-
-           (add-hook 'eglot-managed-mode-hook #'fc--setup-eglot)
 
            (defun fc--lsp-enable ()
              (eglot-ensure))))

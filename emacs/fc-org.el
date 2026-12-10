@@ -158,6 +158,15 @@
     (visual-line-mode 1)))
 
 (fc-load 'org
+  :hook '((org-capture-mode-hook . fc--capture-edit)
+          (org-capture-mode-hook . fc--capture-copy-region)
+          (org-capture-mode-hook . fc--capture-tag)
+          (org-capture-after-finalize-hook . org-align-tags)
+          (org-capture-after-finalize-hook . fc-modal-enable)
+          (org-babel-after-execute-hook . org-redisplay-inline-images)
+          (org-mode-hook . fc--book-setup)
+          (org-mode-hook . fc--org-setup)
+          (after-save-hook . fc--org-auto-ingest))
   :after (progn
            (setf org-hide-emphasis-markers t
                  org-log-done nil
@@ -339,21 +348,9 @@ import numpy as np
            (advice-add 'org-babel-execute-src-block
                        :around 'fc--org-babel-execute-src-block)
 
-           (add-hook 'org-capture-mode-hook #'fc--capture-edit)
-           (add-hook 'org-capture-mode-hook #'fc--capture-copy-region)
-           (add-hook 'org-capture-mode-hook #'fc--capture-tag)
-
-           (add-hook 'org-capture-after-finalize-hook #'org-align-tags)
-           (add-hook 'org-capture-after-finalize-hook #'fc-modal-enable)
-
-           (add-hook 'org-babel-after-execute-hook #'org-redisplay-inline-images)
-
-           (add-hook 'org-mode-hook #'fc--book-setup)
-           (add-hook 'org-mode-hook #'fc--org-setup)
            (when (and *fc-enable-valign* *is-gui*)
              (add-hook 'org-mode-hook #'valign-mode))
 
-           (add-hook 'after-save-hook #'fc--org-auto-ingest)
            (add-hook 'after-save-hook #'check-parens nil t)))
 
 (cl-defun fc--org-insert-title ()

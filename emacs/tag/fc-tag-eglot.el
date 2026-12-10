@@ -8,6 +8,7 @@
 (fc-load 'eglot
   :local t
   :enable *fc-lsp-enable*
+  :hook '((eglot-managed-mode-hook . fc--setup-eglot))
   :after (progn
            (message "Enabled eglot")
 
@@ -52,8 +53,6 @@
                (fc-delay
                  (with-current-buffer buf
                    (flymake-mode 1)))))
-
-           (add-hook 'eglot-managed-mode-hook #'fc--setup-eglot)
 
            (defun fc--lsp-enable ()
              (eglot-ensure))))

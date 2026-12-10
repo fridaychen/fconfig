@@ -58,7 +58,8 @@
 
 (fc-load 'elisp-mode
   :local t
-
+  :hook '((emacs-lisp-mode-hook . fc--emacs-lisp-setup)
+          (emacs-lisp-mode-hook . aggressive-indent-mode))
   :after (progn
            (fc-unbind-keys '("C-M-i") emacs-lisp-mode-map)
 
@@ -66,10 +67,7 @@
 
            (defun fc--emacs-lisp-setup ()
              (setf indent-tabs-mode nil)
-             (add-hook 'write-contents-functions 'check-parens nil t))
-
-           (add-hook 'emacs-lisp-mode-hook #'fc--emacs-lisp-setup)
-           (add-hook 'emacs-lisp-mode-hook #'aggressive-indent-mode)))
+             (add-hook 'write-contents-functions 'check-parens nil t))))
 
 (provide 'fc-elisp)
 

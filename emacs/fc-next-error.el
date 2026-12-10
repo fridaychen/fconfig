@@ -14,6 +14,7 @@
 
 (fc-load 'simple
   :local t
+  :hook '((next-error-hook fc--show-recenter-block))
   :after (progn
            (defun fc--next-error-buffer-p (buf &rest _)
              (gethash (buffer-local-value 'major-mode (get-buffer buf))
@@ -41,8 +42,6 @@
                                :no-current t)
               :error-msg "No navigatable buffer found."
               :pop (not (fc--next-error-buffer-p (current-buffer)))))
-
-           (add-hook 'next-error-hook #'fc--show-recenter-block t)
 
            (setf next-error-find-buffer-function #'fc--next-error-find-buffer)))
 

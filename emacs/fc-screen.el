@@ -130,9 +130,7 @@
 
 (fc-load 'info-colors
   :idle t
-  :after (progn
-           (add-hook 'Info-selection-hook
-                     'info-colors-fontify-node)))
+  :hook '((Info-selection-hook . info-colors-fontify-node)))
 
 (cl-defun fc-setup-window-title (title)
   "Setup window title.

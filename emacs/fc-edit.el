@@ -127,6 +127,7 @@
 
 (fc-load 'eldoc
   :enable *fc-eldoc-enable*
+  :book '((prog-mode-hook . eldoc-mode))
   :after (progn
            (defun fc-info--eldoc ()
              "Return list of eldoc info."
@@ -138,11 +139,12 @@
 
            (setf eldoc-idle-delay 0.3)
 
-           (global-eldoc-mode -1)
-           (add-hook 'prog-mode-hook #'eldoc-mode)))
+           (global-eldoc-mode -1)))
 
 (fc-load 'eldoc-box
   :enable *fc-eldoc-enable*
+  :hook '((*fc-after-theme-hook* . fc--eldoc-box-theme-changed)
+          (*fc-ergo-restore-hook* . eldoc-box-quit-frame))
   :after (progn
            (setf (alist-get 'internal-border-width eldoc-box-frame-parameters) 2)
 
@@ -155,10 +157,7 @@
 
              (fc-set-face 'eldoc-box-border nil
                           :background "DarkRed"
-                          :foreground "white"))
-
-           (add-hook '*fc-after-theme-hook* #'fc--eldoc-box-theme-changed)
-           (add-hook '*fc-ergo-restore-hook* #'eldoc-box-quit-frame)))
+                          :foreground "white"))))
 
 (defun fc-highlight-comment-keywords ()
   (highlight-phrase "\\(FIXME\\|ToDo\\|TODO\\|MEMO\\) ?:"))
@@ -214,19 +213,16 @@
 
 (fc-load 'rainbow-mode
   :idle t
+  :hook '((emacs-lisp-mode-hook . rainbow-mode))
   :after (progn
-           (setf rainbow-x-colors nil)
-           (add-hook 'prog-mode-hook #'(lambda ()
-                                         (when (memq major-mode '(emacs-lisp-mode mhtml-mode))
-                                           (rainbow-mode))))))
+           (setf rainbow-x-colors nil)))
 
 (fc-load 'rainbow-delimiters
   :idle t
-  :after (progn
-           (add-hook 'prog-mode-hook #'rainbow-delimiters-mode)))
+  :hook '((prog-mode-hook . rainbow-delimiters-mode)))
 
 (fc-load 'color-identifiers-mode
-  :after (add-hook '*fc-after-theme-hook* #'color-identifiers:regenerate-colors))
+  :hook '((*fc-after-theme-hook* . color-identifiers:regenerate-colors)))
 
 (fc-load 'which-func
   :local t
@@ -259,14 +255,14 @@
            ("TAB" fc-tab-key))))
 
 (fc-load 'fish-mode
+  :hook `((fish-mode-hook
+           .
+           ,(lambda ()
+              (add-hook 'before-save-hook 'fish_indent-before-save))))
   :after (progn
            (setf fish-enable-auto-indent t)
 
-           (fc-add-mode-name 'fish-mode "🐟")
-
-           (add-hook 'fish-mode-hook
-                     (lambda ()
-                       (add-hook 'before-save-hook 'fish_indent-before-save)))))
+           (fc-add-mode-name 'fish-mode "🐟")))
 
 (fc-load 'treesit
   :local t
@@ -317,20 +313,18 @@
   (recenter (/ (window-height) 3)))
 
 (fc-load 'imenu
-  :after (progn
-           (add-hook 'imenu-after-jump-hook #'fc--show-recenter-block t)))
+  :hook '((imenu-after-jump-hook . fc--show-recenter-block)))
 
 (fc-load 'xref
+  :hook '((xref-after-jump-hook . fc--show-recenter-block))
   :after (progn
-           (remove-hook 'xref-after-jump-hook #'recenter)
-           (add-hook 'xref-after-jump-hook #'fc--show-recenter-block t)))
+           (remove-hook 'xref-after-jump-hook #'recenter)))
 
 (fc-load 'highlight-indent-guides
+  :hook '((makefile-mode-hook . highlight-indent-guides-mode))
   :after (progn
            (setf highlight-indent-guides-method 'bitmap
-                 highlight-indent-guides-auto-character-face-perc 60)
-
-           (add-hook 'makefile-mode-hook #'highlight-indent-guides-mode)))
+                 highlight-indent-guides-auto-character-face-perc 60)))
 
 (provide 'fc-edit)
 

@@ -23,6 +23,7 @@
   (fc-modal-head-key "Plant-uml" '*fc-plant-uml-map*))
 
 (fc-load 'plantuml-mode
+  :hook '((plantuml-mode-hook . fc--plantuml-setup))
   :after (progn
            (fc-add-mode-name 'plantuml-mode "🛸")
 
@@ -48,7 +49,6 @@
               nil
               '(("^\s*\\(title\\|participant\\|actor\\|alt\\|else\\|note left\\|note right\\|note over\\|note across\\|end note\\|box\\|end box\\|end\\)\\>" 1 font-lock-keyword-face))))
 
-           (add-hook 'plantuml-mode-hook #'fc--plantuml-setup)
            (fc-add-fmt 'plantuml-mode nil #'fc--default-fmt-with-indent)
 
            (with-eval-after-load 'org
@@ -71,10 +71,11 @@
     '("top" "left" "right" "bottom")))
 
 (fc-load 'ob-async
-  :after (add-hook 'ob-async-pre-execute-src-block-hook
-                   `(lambda ()
-                      (require 'ob-plantuml)
-                      (setq org-plantuml-jar-path ,org-plantuml-jar-path))))
+  :hook `((ob-async-pre-execute-src-block-hook
+           .
+           (lambda ()
+             (require 'ob-plantuml)
+             (setq org-plantuml-jar-path ,org-plantuml-jar-path)))))
 
 (provide 'fc-plantuml)
 

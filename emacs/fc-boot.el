@@ -11,8 +11,7 @@
                   (<= 26 emacs-major-version))
              'posframe
            'popup)
-  :after (progn
-           (add-hook '*fc-after-theme-hook* #'posframe-delete-all)))
+  :hook '((*fc-after-theme-hook* . posframe-delete-all)))
 
 (fc-load 'fullframe :autoload t)
 (when *is-mac*
@@ -20,9 +19,7 @@
 
 (fc-load 'fc-hideshow
   :local t
-
-  :after(progn
-          (add-hook 'find-file-hook #'fc-hs-init)))
+  :hook '((find-file-hook . fc-hs-init)))
 
 (apply #'fc-install *fc-extra-packages*)
 
@@ -30,12 +27,11 @@
 
 (fc-load 'fc-org
   :local t
+  :hook '((*fc-after-theme-hook* . fc--org-theme-changed)
+          (*fc-before-theme-hook* . fc--org-before-theme-changed)
+          (*fc-common-fast-act-hook* . fc--org-toggle-special-edit))
   :after (progn
-           (add-hook '*fc-after-theme-hook* #'fc--org-theme-changed)
-           (add-hook '*fc-before-theme-hook* #'fc--org-before-theme-changed)
-
            (fc-org-autoconfig)
-           (add-hook '*fc-common-fast-act-hook* #'fc--org-toggle-special-edit)
            (fc-require 'fc-plantuml)))
 
 (fc-require 'fc-yasnippet)
@@ -83,12 +79,12 @@
 (fc-require 'fc-control)
 (fc-load 'fc-next-error
   :local t
-  :after (add-hook '*fc-ergo-restore-hook* #'fc--clear-next-error-buffer))
+  :hook '((*fc-ergo-restore-hook* . fc--clear-next-error-buffer)))
 (fc-require 'fc-ergo)
 (fc-require 'fc-ergo-seg)
 (fc-load 'fc-edit
   :local t
-  :after (fc-add-hook-func '*fc-after-theme-hook* #'fc--setup-line-spacing))
+  :hook '((*fc-after-theme-hook* . fc--setup-line-spacing)))
 
 (let ((pkg (intern (concat "fc-" (symbol-name *fc-completion*)))))
   (fc-require pkg)
@@ -155,8 +151,7 @@
 
 (fc-load 'fc-app
   :local t
-  :after (progn
-           (add-hook '*fc-after-theme-hook* #'fc--setup-eshell-after-theme-changed)))
+  :hook '((*fc-after-theme-hook* . fc--setup-eshell-after-theme-changed)))
 
 (fc-require 'fc-book)
 
@@ -183,9 +178,8 @@
 
 (fc-load 'fc-diag
   :local t
-  :after (progn
-           (add-hook '*fc-enable-dev-hook* #'fc-diag-enable)
-           (add-hook '*fc-disable-dev-hook* #'fc-diag-disable)))
+  :hook '((*fc-enable-dev-hook* . fc-diag-enable)
+          (*fc-disable-dev-hook* . fc-diag-disable)))
 
 (fc-load 'fc-corfu
   :local t
@@ -199,7 +193,7 @@
 (fc-load 'fc-language
   :local t
   :autoload t
-  :after (add-hook '*fc-modal-hook* #'fc--auto-toggle-input-method))
+  :hook '((*fc-modal-hook* . fc--auto-toggle-input-method)))
 
 (setf *fc-booting* nil
       gc-cons-threshold (* 20 1024 1024))

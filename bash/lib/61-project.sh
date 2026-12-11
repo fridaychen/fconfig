@@ -75,3 +75,7 @@ function proj-cmake {
     cmake .. -DCMAKE_EXPORT_COMPILE_COMMANDS=ON -G Ninja
     cd ..
 }
+
+function proj-copilot {
+    copilot --continue --add-dir $(proj-root) -p "$*" --allow-all-tools
+}
